@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET build and publish output
+**/bin/
+**/obj/
+**/publish/
+/artifacts/
+
+# Installer output
+/dist/

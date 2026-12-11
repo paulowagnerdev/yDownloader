@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <StartupObject>yDownloader.Desktop.App</StartupObject>
+    <ApplicationIcon>circle-down-solid-full.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\yDownloader.Application\yDownloader.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Soenneker.Libraries.FFmpeg" Version="2.5.207" />
+    <PackageReference Include="Soenneker.Libraries.ffprobe" Version="2.1.310" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\yDownloader.Application\Tools\yt-dlp.exe" Link="Tools\yt-dlp.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="circle-down-solid-full.ico" />
+  </ItemGroup>
+
+</Project>
