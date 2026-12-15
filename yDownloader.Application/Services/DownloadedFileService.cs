@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
-using yDownloader.Domain.DTO;
+using System.Windows;
 using yDownloader.Domain.Models;
+using yDownloader.Domain.Result;
 
 namespace yDownloader.Application.Services
 {
@@ -21,13 +22,15 @@ namespace yDownloader.Application.Services
             );
         }
 
-        public async Task SaveFileHistory(string PathFile)
+        public async Task<OperationResult> SaveFileHistory(string PathFile)
         {
             FileInfo file = new(@$"{PathFile}");
 
             if (!file.Exists)
-                throw new FileNotFoundException("Erro ao salvar histórico de download!\n\nArquivo não encontrado.", PathFile);
-
+            {
+                return new OperationResult { Message = "Erro ao salvar histórico de download!\n\nArquivo não encontrado.", Success = false };
+            }
+                
             DownloadedFile downloadedFile = new(file);
 
             DownloadedHistory? getDownloadedHistory = GetDownloadedHistory();
@@ -48,9 +51,12 @@ namespace yDownloader.Application.Services
                 }
 
                 File.WriteAllText(FILE_DOWNLOADED_HISTORY_PATH, json);
+
+                return new OperationResult { Message = "Histórico salvo com sucesso!", Success = true };
             }
             catch (Exception)
             {
+                return new OperationResult { Message = "Erro ao salvar histórico de download!\n\nArquivo não encontrado.", Success = false };
             }
         }
         public DownloadedHistory? GetDownloadedHistory()

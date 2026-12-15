@@ -1,6 +1,8 @@
 using System.Diagnostics;
+using Xceed.Wpf.Toolkit;
 using yDownloader.Domain.DTO;
 using yDownloader.Domain.Enum;
+using yDownloader.Domain.Result;
 
 namespace yDownloader.Application.Services;
 
@@ -103,11 +105,8 @@ public static class FileService
             .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)
             .LastOrDefault()?.Trim();
 
-        if (string.IsNullOrWhiteSpace(downloadedPath) || !File.Exists(downloadedPath))
-            throw new InvalidOperationException("O download terminou, mas o arquivo de saída não foi localizado.");
+         OperationResult result = await new DownloadedFileService().SaveFileHistory(downloadedPath);
 
-        await new DownloadedFileService().SaveFileHistory(downloadedPath);
-
-        return new ResultFile {DownloadedPath = downloadedPath, isValid = true};
+        return new ResultFile {DownloadedPath = downloadedPath, isValid = true, operationResult = result};
     }
 }

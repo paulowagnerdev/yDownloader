@@ -90,7 +90,10 @@ public partial class MainWindow : Window
                 LoadDownloadedFiles();
             }
 
-            MessageBox.Show($"Download concluído:\n{result.DownloadedPath}", "yDownloader", MessageBoxButton.OK, MessageBoxImage.Information);
+            string historicoMsg = 
+                result.operationResult.Success == false ? "\n\nNão foi possível salvar histórico!" : "";
+
+            MessageBox.Show($"Download concluído:\n{result.DownloadedPath + " " + historicoMsg}", "yDownloader", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {

@@ -11,3 +11,6 @@
 
 # Installer output
 /dist/
+
+# Instalador gerado
+/installer/

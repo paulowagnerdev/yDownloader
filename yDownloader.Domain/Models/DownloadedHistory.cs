@@ -2,6 +2,6 @@
 {
     public class DownloadedHistory
     {
-        public List<DownloadedFile> DownloadedFiles { get; set; }
+        public List<DownloadedFile> DownloadedFiles { get; set; } = new();
     }
 }
